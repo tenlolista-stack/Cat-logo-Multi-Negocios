@@ -1,0 +1,6 @@
+{
+  "name": "Jaén Shop - Catálogo Digital Multirrubro",
+  "description": "Catálogo digital móvil-primero multirrubro con carrito y checkout directo por WhatsApp para negocios en Jaén, Perú.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
