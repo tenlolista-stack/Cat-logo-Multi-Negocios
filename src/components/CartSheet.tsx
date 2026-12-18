@@ -107,7 +107,7 @@ export const CartSheet: React.FC<CartSheetProps> = ({
 
                         {item.giftWrap && (
                           <p className="mt-0.5 text-[12px] text-[#16A34A] font-medium">
-                            + Bolsa y envoltura para regalo (S/ 3.00)
+                            + Bolsa boutique y tarjeta de regalo (S/ 3.00)
                           </p>
                         )}
 
@@ -229,7 +229,7 @@ export const CartSheet: React.FC<CartSheetProps> = ({
                     rows={2}
                     value={generalNote}
                     onChange={(e) => onChangeGeneralNote(e.target.value)}
-                    placeholder="Ej. Tocar el timbre, cubiertos para 2 personas, envolver..."
+                    placeholder="Ej. Tocar el timbre, dejar en recepción, enviar comprobante..."
                     className="mt-2 w-full rounded-xl bg-[#F7F8FA] border border-[#E4E4E7] px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder:text-[#71717A] focus:outline-none focus:border-[#F96316] focus:bg-white resize-none"
                   />
                 )}

@@ -1,20 +1,22 @@
 import React, {useState} from 'react';
 import {ImageOff} from 'lucide-react';
-import {Product} from '../types/catalog';
+import {Product, ProductImageItem} from '../types/catalog';
 
 interface ProductVisualProps {
   product: Product;
   imageIndex?: number;
+  imageItem?: ProductImageItem;
   className?: string;
 }
 
 export const ProductVisual: React.FC<ProductVisualProps> = ({
   product,
   imageIndex = 0,
+  imageItem,
   className = '',
 }) => {
   const [imgError, setImgError] = useState(false);
-  const item = product.images[imageIndex] || product.images[0];
+  const item = imageItem || product.images[imageIndex] || product.images[0];
 
   if (!item?.url || imgError) {
     return (

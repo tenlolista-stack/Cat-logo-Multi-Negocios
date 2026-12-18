@@ -138,7 +138,7 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
                 <div key={item.cartKey} className="flex items-center justify-between gap-2">
                   <span className="text-[#1A1A1A] truncate">
                     {item.quantity}x {item.product.name}
-                    {item.giftWrap ? ' (+ Bolsa regalo)' : ''}
+                    {item.giftWrap ? ' (+ Bolsa boutique y tarjeta)' : ''}
                   </span>
                   <span className="font-semibold text-[#1A1A1A] tabular-nums shrink-0 whitespace-nowrap">
                     {formatSoles(item.unitPrice * item.quantity)}

@@ -45,7 +45,9 @@ export const buildWhatsAppMessage = (
       item.selectedVariants.length > 0
         ? ` (${item.selectedVariants.map((v) => v.optionLabel).join(', ')})`
         : '';
-    const giftWrapSuffix = item.giftWrap ? ' + Bolsa/Envoltura Regalo (S/ 3.00)' : '';
+    const giftWrapSuffix = item.giftWrap
+      ? ' + Bolsa boutique y tarjeta de regalo (S/ 3.00)'
+      : '';
     const lineTotal = formatSoles(item.unitPrice * item.quantity);
     lines.push(
       `- ${item.quantity}x ${item.product.name}${variantSummary}${giftWrapSuffix} -> ${lineTotal}`

@@ -19,6 +19,9 @@ const IMG = {
   hardwareTools: '/src/assets/images/hardware_agro_tools_1797601720317.jpg',
   agroFertilizer: '/src/assets/images/agro_fertilizer_cement_1797627490129.jpg',
   pharmacyBaby: '/src/assets/images/pharmacy_baby_stationery_1797627490465.jpg',
+  coldBeer: '/src/assets/images/cold_beer_bottles_ice_1797628579582.jpg',
+  sneakersProfile: '/src/assets/images/sneakers_profile_detail_1797628578872.jpg',
+  perfumeAurore: '/src/assets/images/perfume_aurore_bottle_1797628579744.jpg',
 };
 
 /**
@@ -96,8 +99,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         featuredBadge: '-15%',
         images: [
           {url: IMG.polloBrasa, objectPosition: '50% 50%', label: 'Plato completo'},
-          {url: IMG.polloBrasa, objectPosition: '42% 62%', scale: 1.28, label: 'Detalle presa dorada'},
-          {url: IMG.polloBrasa, objectPosition: '82% 68%', scale: 1.32, label: 'Cremas y papas'},
         ],
         variantGroups: [
           {
@@ -133,7 +134,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         featuredBadge: 'TOP',
         images: [
           {url: IMG.pizzaDelGiuseppe, objectPosition: '50% 50%', label: 'Vista completa'},
-          {url: IMG.pizzaDelGiuseppe, objectPosition: '55% 45%', scale: 1.25, label: 'Detalle ingredientes'},
         ],
         variantGroups: [
           {
@@ -170,8 +170,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         featuredBadge: 'OFERTA',
         images: [
           {url: IMG.pizzaHero, objectPosition: '50% 50%', label: 'Dúo completo'},
-          {url: IMG.pizzaHero, objectPosition: '25% 55%', scale: 1.3, label: 'Pepperoni'},
-          {url: IMG.pizzaHero, objectPosition: '75% 55%', scale: 1.3, label: 'Burrata'},
         ],
         variantGroups: [
           {
@@ -195,7 +193,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         availabilityType: 'Entrega Hoy',
         images: [
           {url: IMG.ceviche, objectPosition: '50% 50%', label: 'Bowl ceviche'},
-          {url: IMG.ceviche, objectPosition: '52% 48%', scale: 1.28, label: 'Leche de tigre y cancha'},
         ],
         variantGroups: [
           {
@@ -277,7 +274,8 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
     },
     isOpenOverride: true,
     paymentMethods: ['Yape', 'Plin', 'Efectivo', 'Transferencia'],
-    defaultNotePlaceholder: 'Dedicatoria para la tarjeta / Texto sobre la torta',
+    defaultNotePlaceholder:
+      'Escribe aquí la dedicatoria para la tarjeta o texto sobre la torta...',
     socials: {
       facebook: 'https://facebook.com',
       instagram: 'https://instagram.com',
@@ -295,10 +293,10 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         availabilityType: 'Bajo Pedido (24h-48h)',
         featured: true,
         featuredBadge: 'A PEDIDO',
-        notePlaceholder: 'Dedicatoria para la tarjeta / Texto sobre la torta',
+        notePlaceholder:
+          'Escribe aquí la dedicatoria para la tarjeta o texto sobre la torta...',
         images: [
           {url: IMG.cakeGift, objectPosition: '28% 45%', scale: 1.15, label: 'Torta completa'},
-          {url: IMG.cakeGift, objectPosition: '26% 28%', scale: 1.4, label: 'Detalle fresas y topper'},
         ],
         variantGroups: [
           {
@@ -343,7 +341,8 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         availabilityType: 'Entrega Hoy',
         featured: true,
         featuredBadge: 'HOY',
-        notePlaceholder: 'Dedicatoria para la tarjeta / Texto sobre la torta',
+        notePlaceholder:
+          'Escribe aquí la dedicatoria para la tarjeta o texto sobre la torta...',
         images: [
           {url: IMG.cakeGift, objectPosition: '15% 84%', scale: 1.5, label: 'Porción en plato'},
         ],
@@ -356,10 +355,10 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         price: 89.0,
         category: 'Boxes Regalo',
         availabilityType: 'Bajo Pedido (24h-48h)',
-        notePlaceholder: 'Dedicatoria para la tarjeta / Texto sobre la torta',
+        notePlaceholder:
+          'Escribe aquí la dedicatoria para la tarjeta o texto sobre la torta...',
         images: [
           {url: IMG.cakeGift, objectPosition: '75% 58%', scale: 1.28, label: 'Caja y flores'},
-          {url: IMG.cakeGift, objectPosition: '82% 40%', scale: 1.55, label: 'Detalle rosas'},
         ],
         variantGroups: [
           {
@@ -385,10 +384,10 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         featured: true,
         featuredBadge: 'HOY',
         isCrossSell: true,
-        notePlaceholder: 'Dedicatoria para la tarjeta / Texto sobre la torta',
+        notePlaceholder:
+          'Escribe aquí la dedicatoria para la tarjeta o texto sobre la torta...',
         images: [
           {url: IMG.balloons, objectPosition: '24% 25%', scale: 1.32, label: 'Globos metálicos'},
-          {url: IMG.balloons, objectPosition: '25% 45%', scale: 1.1, label: 'Ramo con cinta'},
         ],
         variantGroups: [
           {
@@ -411,7 +410,8 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         originalPrice: 75.0,
         category: 'Globos & Peluches',
         availabilityType: 'Entrega Hoy',
-        notePlaceholder: 'Dedicatoria para la tarjeta / Texto sobre la torta',
+        notePlaceholder:
+          'Escribe aquí la dedicatoria para la tarjeta o texto sobre la torta...',
         images: [
           {url: IMG.balloons, objectPosition: '40% 72%', scale: 1.35, label: 'Peluche y caja'},
         ],
@@ -425,10 +425,10 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         originalPrice: 112.0,
         category: 'Boxes Regalo',
         availabilityType: 'Entrega Hoy',
-        notePlaceholder: 'Dedicatoria para la tarjeta / Texto sobre la torta',
+        notePlaceholder:
+          'Escribe aquí la dedicatoria para la tarjeta o texto sobre la torta...',
         images: [
           {url: IMG.balloons, objectPosition: '36% 52%', scale: 1.05, label: 'Combo completo'},
-          {url: IMG.balloons, objectPosition: '50% 68%', scale: 1.45, label: 'Detalle osito'},
         ],
       },
     ],
@@ -463,6 +463,7 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
     },
     isOpenOverride: true,
     paymentMethods: ['Yape', 'Plin', 'Efectivo', 'Transferencia'],
+    defaultNotePlaceholder: 'Ej. Confirmar medida de plantilla, envolver para regalo...',
     socials: {
       facebook: 'https://facebook.com',
       instagram: 'https://instagram.com',
@@ -483,8 +484,7 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         featuredBadge: '-15%',
         images: [
           {url: IMG.sneakers, objectPosition: '50% 50%', label: 'Vista frontal'},
-          {url: IMG.sneakers, objectPosition: '70% 42%', scale: 1.25, label: 'Perfil lateral'},
-          {url: IMG.sneakers, objectPosition: '30% 65%', scale: 1.35, label: 'Detalle cuero y suela'},
+          {url: IMG.sneakersProfile, objectPosition: '50% 50%', label: 'Perfil lateral y suela'},
         ],
         variantGroups: [
           {
@@ -492,11 +492,11 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
             title: 'Talla de calzado',
             required: true,
             options: [
-              {id: '38', label: '38', priceDelta: 0},
-              {id: '39', label: '39', priceDelta: 0},
-              {id: '40', label: '40', priceDelta: 0},
-              {id: '41', label: '41', priceDelta: 0},
-              {id: '42', label: '42', priceDelta: 0},
+              {id: '38', label: '38 (24.5 cm)', priceDelta: 0},
+              {id: '39', label: '39 (25.0 cm)', priceDelta: 0},
+              {id: '40', label: '40 (25.5 cm)', priceDelta: 0},
+              {id: '41', label: '41 (26.5 cm)', priceDelta: 0},
+              {id: '42', label: '42 (27.0 cm)', priceDelta: 0},
             ],
           },
           {
@@ -523,8 +523,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         featuredBadge: '-16%',
         images: [
           {url: IMG.streetwear, objectPosition: '28% 52%', scale: 1.25, label: 'Vista frontal'},
-          {url: IMG.streetwear, objectPosition: '22% 30%', scale: 1.45, label: 'Detalle capucha'},
-          {url: IMG.streetwear, objectPosition: '25% 65%', scale: 1.4, label: 'Detalle puño y tela'},
         ],
         variantGroups: [
           {
@@ -559,8 +557,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         availabilityType: 'Entrega Hoy',
         images: [
           {url: IMG.streetwear, objectPosition: '74% 68%', scale: 1.35, label: 'Vista frontal'},
-          {url: IMG.streetwear, objectPosition: '72% 55%', scale: 1.55, label: 'Detalle cuello rib'},
-          {url: IMG.streetwear, objectPosition: '50% 50%', label: 'Combinación sugerida'},
         ],
         variantGroups: [
           {
@@ -596,8 +592,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         isCrossSell: true,
         images: [
           {url: IMG.streetwear, objectPosition: '72% 28%', scale: 1.48, label: 'Vista frontal'},
-          {url: IMG.streetwear, objectPosition: '68% 30%', scale: 1.65, label: 'Detalle costuras'},
-          {url: IMG.modaHero, objectPosition: '82% 20%', scale: 1.35, label: 'Exhibición tienda'},
         ],
         variantGroups: [
           {
@@ -624,8 +618,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         featuredBadge: 'PACK',
         images: [
           {url: IMG.streetwear, objectPosition: '50% 50%', label: 'Pack completo'},
-          {url: IMG.streetwear, objectPosition: '28% 50%', scale: 1.25, label: 'Hoodie'},
-          {url: IMG.streetwear, objectPosition: '72% 65%', scale: 1.25, label: 'Polo y gorra'},
         ],
         variantGroups: [
           {
@@ -651,19 +643,27 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         availabilityType: 'Bajo Pedido (24h-48h)',
         images: [
           {url: IMG.modaHero, objectPosition: '50% 50%', label: 'Colección tienda'},
-          {url: IMG.modaHero, objectPosition: '42% 72%', scale: 1.3, label: 'Perfil calzado'},
-          {url: IMG.modaHero, objectPosition: '68% 52%', scale: 1.3, label: 'Detalle prendas'},
         ],
         variantGroups: [
           {
             id: 'talla-calzado',
-            title: 'Talla',
+            title: 'Talla de calzado',
             required: true,
             options: [
-              {id: '39', label: '39', priceDelta: 0},
-              {id: '40', label: '40', priceDelta: 0},
-              {id: '41', label: '41', priceDelta: 0},
-              {id: '42', label: '42', priceDelta: 0},
+              {id: '38', label: '38 (24.5 cm)', priceDelta: 0},
+              {id: '39', label: '39 (25.0 cm)', priceDelta: 0},
+              {id: '40', label: '40 (25.5 cm)', priceDelta: 0},
+              {id: '41', label: '41 (26.5 cm)', priceDelta: 0},
+              {id: '42', label: '42 (27.0 cm)', priceDelta: 0},
+            ],
+          },
+          {
+            id: 'color',
+            title: 'Color',
+            required: true,
+            options: [
+              {id: 'crema', label: 'Crema / Terracota', priceDelta: 0},
+              {id: 'blanco', label: 'Blanco Clásico', priceDelta: 0},
             ],
           },
         ],
@@ -701,6 +701,7 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
     },
     isOpenOverride: true,
     paymentMethods: ['Yape', 'Plin', 'Efectivo', 'Transferencia'],
+    defaultNotePlaceholder: 'Ej. Incluir tarjeta de saludo, entregar en recepción...',
     socials: {
       facebook: 'https://facebook.com',
       instagram: 'https://instagram.com',
@@ -712,17 +713,17 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         id: 'cos-perfume-aurore',
         name: "Eau de Parfum Jardin d'Été Aurore",
         description:
-          'Fragancia femenina de larga fijación con notas florales blancas, vainilla y ámbar.',
-        price: 118.0,
-        originalPrice: 138.0,
+          'Fragancia femenina original de larga fijación con notas florales blancas, jazmín, vainilla y ámbar.',
+        price: 35.0,
+        originalPrice: 42.0,
         category: 'Perfumería',
         availabilityType: 'Entrega Hoy',
         featured: true,
-        featuredBadge: '-14%',
+        featuredBadge: '-17%',
         supportsGiftWrap: true,
         images: [
-          {url: IMG.cosmetics, objectPosition: '28% 55%', scale: 1.32, label: 'Frasco perfume'},
-          {url: IMG.cosmetics, objectPosition: '50% 50%', label: 'Presentación boutique'},
+          {url: IMG.perfumeAurore, objectPosition: '50% 50%', label: 'Frasco Eau de Parfum'},
+          {url: IMG.cosmetics, objectPosition: '28% 55%', scale: 1.25, label: 'Presentación boutique'},
         ],
         variantGroups: [
           {
@@ -730,18 +731,9 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
             title: 'Presentación',
             required: true,
             options: [
-              {id: '50ml', label: '50 ml', priceDelta: 0},
-              {id: '100ml', label: '100 ml', priceDelta: 45},
-            ],
-          },
-          {
-            id: 'aroma',
-            title: 'Aroma',
-            required: true,
-            options: [
-              {id: 'dulce', label: 'Dulce Floral', priceDelta: 0},
-              {id: 'citrico', label: 'Cítrico Fresco', priceDelta: 0},
-              {id: 'amaderado', label: 'Amaderado Intenso', priceDelta: 0},
+              {id: '10ml', label: 'Decant 10 ml (Spray portátil)', priceDelta: 0},
+              {id: '50ml', label: 'Frasco 50 ml Sellado', priceDelta: 65},
+              {id: '100ml', label: 'Frasco 100 ml Sellado', priceDelta: 110},
             ],
           },
         ],
@@ -798,8 +790,7 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         supportsGiftWrap: true,
         images: [
           {url: IMG.cosmetics, objectPosition: '50% 50%', label: 'Set x3 completo'},
-          {url: IMG.cosmetics, objectPosition: '28% 55%', scale: 1.3, label: 'Perfume 50ml'},
-          {url: IMG.cosmetics, objectPosition: '72% 55%', scale: 1.3, label: 'Sérum y gloss'},
+          {url: IMG.perfumeAurore, objectPosition: '50% 50%', label: 'Frasco Eau de Parfum'},
         ],
         variantGroups: [
           {
@@ -807,8 +798,8 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
             title: 'Presentación',
             required: true,
             options: [
-              {id: 'set3', label: 'Set x3 Completo', priceDelta: 0},
-              {id: 'set-grande', label: 'Set x3 + Perfume 100ml', priceDelta: 40},
+              {id: 'set3', label: 'Set x3 Completo (Perfume 50ml)', priceDelta: 0},
+              {id: 'set-grande', label: 'Set x3 + Perfume 100ml', priceDelta: 45},
             ],
           },
         ],
@@ -827,7 +818,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         supportsGiftWrap: true,
         images: [
           {url: IMG.skincare, objectPosition: '50% 50%', label: 'Trío skincare'},
-          {url: IMG.skincare, objectPosition: '64% 48%', scale: 1.38, label: 'Protector SPF50'},
         ],
         variantGroups: [
           {
@@ -885,6 +875,7 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
     },
     isOpenOverride: true,
     paymentMethods: ['Yape', 'Plin', 'Efectivo', 'Transferencia'],
+    defaultNotePlaceholder: 'Ej. Cervezas bien heladas, traer vuelto de S/ 50...',
     socials: {
       facebook: 'https://facebook.com',
       instagram: 'https://instagram.com',
@@ -896,15 +887,14 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         id: 'mkt-cervezas-heladas',
         name: 'Cerveza Artesanal / Rubia Helada',
         description:
-          'Conservada a temperatura ideal con hielo lista para disfrutar en casa o reunión.',
-        price: 8.0,
+          'Botellas y latas conservadas a temperatura ideal en hielo listas para disfrutar en casa o reunión.',
+        price: 7.5,
         category: 'Bebidas & Cervezas',
         availabilityType: 'Entrega Hoy',
         featured: true,
         featuredBadge: 'HELADA',
         images: [
-          {url: IMG.drinksPack, objectPosition: '36% 72%', scale: 1.25, label: 'Botellas en hielo'},
-          {url: IMG.drinksPack, objectPosition: '50% 60%', label: 'Presentación counter'},
+          {url: IMG.coldBeer, objectPosition: '50% 50%', label: 'Botellas y latas frías'},
         ],
         variantGroups: [
           {
@@ -912,9 +902,18 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
             title: 'Formato de compra',
             required: true,
             options: [
-              {id: 'unidad', label: 'Unidad', priceDelta: 0},
-              {id: 'pack6', label: 'Pack x6', priceDelta: 36},
-              {id: 'caja12', label: 'Caja x12', priceDelta: 70},
+              {id: 'unidad', label: 'Unidad (330 ml)', priceDelta: 0},
+              {id: 'pack6', label: 'Six Pack x6', priceDelta: 37},
+              {id: 'caja12', label: 'Caja x12', priceDelta: 72},
+            ],
+          },
+          {
+            id: 'temperatura',
+            title: 'Temperatura',
+            required: true,
+            options: [
+              {id: 'helada', label: 'Bien helada (Lista para tomar)', priceDelta: 0},
+              {id: 'tiempo', label: 'Sin helar (Al tiempo)', priceDelta: 0},
             ],
           },
         ],
@@ -1045,6 +1044,8 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
     },
     isOpenOverride: true,
     paymentMethods: ['Yape', 'Plin', 'Efectivo', 'Transferencia'],
+    defaultNotePlaceholder:
+      'Ej. Indicar modelo exacto de celular (ej. Redmi Note 13, iPhone 14)...',
     socials: {
       facebook: 'https://facebook.com',
       instagram: 'https://instagram.com',
@@ -1065,7 +1066,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         featuredBadge: '-18%',
         images: [
           {url: IMG.techEarbuds, objectPosition: '50% 50%', label: 'Combo audio y carga'},
-          {url: IMG.techEarbuds, objectPosition: '36% 52%', scale: 1.35, label: 'Audífonos TWS'},
         ],
         variantGroups: [
           {
@@ -1101,7 +1101,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         featuredBadge: 'TOP',
         images: [
           {url: IMG.powerbankCase, objectPosition: '34% 58%', scale: 1.32, label: 'Power bank slim'},
-          {url: IMG.powerbankCase, objectPosition: '50% 50%', label: 'Vista escritorio'},
         ],
         variantGroups: [
           {
@@ -1251,6 +1250,7 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
     },
     isOpenOverride: true,
     paymentMethods: ['Yape', 'Plin', 'Efectivo', 'Transferencia'],
+    defaultNotePlaceholder: 'Ej. Corte a medida, despacho para obra o parcela...',
     socials: {
       facebook: 'https://facebook.com',
       instagram: 'https://instagram.com',
@@ -1271,7 +1271,6 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
         featuredBadge: 'CAMPO',
         images: [
           {url: IMG.agroFertilizer, objectPosition: '32% 50%', scale: 1.25, label: 'Saco sellado'},
-          {url: IMG.agroFertilizer, objectPosition: '50% 50%', label: 'Almacén Jaén'},
         ],
         variantGroups: [
           {
@@ -1406,6 +1405,7 @@ export const BUSINESS_CONFIG: Record<BusinessSector, BusinessConfig> = {
     },
     isOpenOverride: true,
     paymentMethods: ['Yape', 'Plin', 'Efectivo', 'Transferencia'],
+    defaultNotePlaceholder: 'Ej. Marca alternativa equivalente, forrado de cuadernos...',
     socials: {
       facebook: 'https://facebook.com',
       instagram: 'https://instagram.com',
