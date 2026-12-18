@@ -14,9 +14,9 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   className = '',
 }) => {
   const [imgError, setImgError] = useState(false);
-  const src = product.images[imageIndex] || product.images[0];
+  const item = product.images[imageIndex] || product.images[0];
 
-  if (!src || imgError) {
+  if (!item?.url || imgError) {
     return (
       <div
         className={`w-full h-full bg-[#F7F8FA] flex flex-col items-center justify-center p-3 text-[#71717A] ${className}`}
@@ -31,11 +31,15 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
 
   return (
     <img
-      src={src}
-      alt={product.name}
+      src={item.url}
+      alt={item.label ? `${product.name} - ${item.label}` : product.name}
       referrerPolicy="no-referrer"
       onError={() => setImgError(true)}
-      className={`w-full h-full object-cover ${className}`}
+      style={{
+        objectPosition: item.objectPosition || '50% 50%',
+        transform: item.scale ? `scale(${item.scale})` : undefined,
+      }}
+      className={`w-full h-full object-cover transition-transform duration-200 ${className}`}
     />
   );
 };

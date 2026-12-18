@@ -32,6 +32,9 @@ export const CartSheet: React.FC<CartSheetProps> = ({
   if (!isOpen) return null;
 
   const subtotal = cartItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+  const hasPreorderItem = cartItems.some(
+    (item) => item.product.availabilityType === 'Bajo Pedido (24h-48h)'
+  );
 
   return (
     <div
@@ -102,6 +105,12 @@ export const CartSheet: React.FC<CartSheetProps> = ({
                           </p>
                         )}
 
+                        {item.giftWrap && (
+                          <p className="mt-0.5 text-[12px] text-[#16A34A] font-medium">
+                            + Bolsa y envoltura para regalo (S/ 3.00)
+                          </p>
+                        )}
+
                         {item.note && (
                           <p className="mt-0.5 text-[12px] text-[#F96316] italic line-clamp-2">
                             Nota: {item.note}
@@ -144,6 +153,13 @@ export const CartSheet: React.FC<CartSheetProps> = ({
                   );
                 })}
               </div>
+
+              {hasPreorderItem && (
+                <div className="rounded-xl bg-[#FEF3C7]/75 border border-[#F59E0B]/30 px-3 py-2 text-[12px] text-[#92400E]">
+                  Tienes productos <strong>Bajo Pedido (24h-48h)</strong>. Podrás indicar fecha y
+                  hora de entrega en el siguiente paso.
+                </div>
+              )}
 
               {/* Add More Products Link */}
               <button
@@ -222,7 +238,7 @@ export const CartSheet: React.FC<CartSheetProps> = ({
           )}
         </div>
 
-        {/* Bottom Primary CTA (Single Line) */}
+        {/* Bottom Primary CTA */}
         {cartItems.length > 0 && (
           <div className="border-t border-[#E4E4E7] bg-white px-4 py-3 shrink-0">
             <button

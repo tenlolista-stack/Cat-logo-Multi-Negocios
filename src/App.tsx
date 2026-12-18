@@ -25,13 +25,16 @@ const ORDERS_STORAGE_KEY = 'jaen_shop_orders_v1';
 const buildCartKey = (
   productId: string,
   selectedVariants: SelectedVariant[],
-  note: string
+  note: string,
+  giftWrap = false
 ): string => {
   const variantIds = selectedVariants
     .map((v) => `${v.groupId}:${v.optionId}`)
     .sort()
     .join('|');
-  return `${productId}__${variantIds}__${note.trim().toLowerCase()}`;
+  return `${productId}__${variantIds}__${giftWrap ? 'gift' : 'std'}__${note
+    .trim()
+    .toLowerCase()}`;
 };
 
 export default function App() {
@@ -43,15 +46,21 @@ export default function App() {
     gastronomia: [],
     pasteleria: [],
     moda: [],
+    cosmeticos: [],
     minimarket: [],
-    tecnologia: [],
+    tech: [],
+    ferreagro: [],
+    botica: [],
   });
   const [notesBySector, setNotesBySector] = useState<Record<BusinessSector, string>>({
     gastronomia: '',
     pasteleria: '',
     moda: '',
+    cosmeticos: '',
     minimarket: '',
-    tecnologia: '',
+    tech: '',
+    ferreagro: '',
+    botica: '',
   });
 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -107,11 +116,13 @@ export default function App() {
     product: Product,
     quantity: number,
     selectedVariants: SelectedVariant[],
-    note: string
+    note: string,
+    giftWrap = false
   ) => {
     const extrasDelta = selectedVariants.reduce((sum, v) => sum + v.priceDelta, 0);
-    const unitPrice = product.price + extrasDelta;
-    const cartKey = buildCartKey(product.id, selectedVariants, note);
+    const giftDelta = product.supportsGiftWrap && giftWrap ? 3.0 : 0;
+    const unitPrice = product.price + extrasDelta + giftDelta;
+    const cartKey = buildCartKey(product.id, selectedVariants, note, giftWrap);
 
     setCartsBySector((prev) => {
       const current = prev[activeSector];
@@ -131,6 +142,7 @@ export default function App() {
             quantity,
             selectedVariants,
             note,
+            giftWrap: Boolean(product.supportsGiftWrap && giftWrap),
             unitPrice,
           },
         ];
@@ -155,7 +167,7 @@ export default function App() {
         });
       }
     });
-    handleAddToCart(product, 1, defaultVariants, '');
+    handleAddToCart(product, 1, defaultVariants, '', false);
   };
 
   const handleUpdateSimpleQty = (productId: string, delta: number) => {

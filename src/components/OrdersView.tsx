@@ -101,6 +101,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     >
                       <span className="text-[#52525B] truncate pr-2">
                         {item.quantity}x {item.product.name}
+                        {item.giftWrap ? ' (+ Bolsa regalo)' : ''}
                       </span>
                       <span className="font-semibold text-[#1A1A1A] tabular-nums shrink-0 whitespace-nowrap">
                         {formatSoles(item.unitPrice * item.quantity)}

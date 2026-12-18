@@ -1,7 +1,17 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
-import {Check, ChevronLeft, ChevronRight, Maximize2, Minus, Plus, X} from 'lucide-react';
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Gift,
+  Maximize2,
+  Minus,
+  Plus,
+  X,
+} from 'lucide-react';
 import {Product, SelectedVariant} from '../types/catalog';
 import {formatSoles, getDiscountPercent} from '../utils/format';
+import {ProductVisual} from './ProductVisual';
 
 interface ProductModalProps {
   product: Product | null;
@@ -11,7 +21,8 @@ interface ProductModalProps {
     product: Product,
     quantity: number,
     selectedVariants: SelectedVariant[],
-    note: string
+    note: string,
+    giftWrap: boolean
   ) => void;
 }
 
@@ -23,6 +34,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 }) => {
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState('');
+  const [giftWrap, setGiftWrap] = useState(false);
   const [singleSelections, setSingleSelections] = useState<Record<string, string>>({});
   const [multiSelections, setMultiSelections] = useState<Record<string, string[]>>({});
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -34,6 +46,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     if (!product) return;
     setQuantity(1);
     setNote('');
+    setGiftWrap(false);
     setActiveImageIdx(0);
     setIsZoomOpen(false);
     if (galleryScrollRef.current) {
@@ -96,9 +109,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
   const images = product.images.length > 0 ? product.images : [];
   const extrasSum = selectedVariantsList.reduce((sum, v) => sum + v.priceDelta, 0);
-  const unitPrice = product.price + extrasSum;
+  const giftWrapFee = product.supportsGiftWrap && giftWrap ? 3.0 : 0;
+  const unitPrice = product.price + extrasSum + giftWrapFee;
   const totalPrice = unitPrice * quantity;
   const discount = getDiscountPercent(product.price, product.originalPrice);
+  const isPreorder = product.availabilityType === 'Bajo Pedido (24h-48h)';
 
   const selectSlide = (idx: number) => {
     setActiveImageIdx(idx);
@@ -130,7 +145,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   };
 
   const handleConfirm = () => {
-    onAddToCart(product, quantity, selectedVariantsList, note.trim());
+    onAddToCart(product, quantity, selectedVariantsList, note.trim(), giftWrap);
     onClose();
   };
 
@@ -171,18 +186,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 onScroll={handleGalleryScroll}
                 className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar"
               >
-                {images.map((imgSrc, idx) => (
+                {images.map((_, idx) => (
                   <div
                     key={`${product.id}-img-${idx}`}
                     onClick={() => setIsZoomOpen(true)}
-                    className="w-full h-[225px] shrink-0 snap-center relative cursor-zoom-in"
+                    className="w-full h-[225px] shrink-0 snap-center relative cursor-zoom-in overflow-hidden"
                   >
-                    <img
-                      src={imgSrc}
-                      alt={`${product.name} vista ${idx + 1}`}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
+                    <ProductVisual product={product} imageIndex={idx} />
                   </div>
                 ))}
               </div>
@@ -219,34 +229,41 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             {/* Clickable 48x48 Thumbnails */}
             {images.length > 1 && (
               <div className="mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
-                {images.map((imgSrc, idx) => {
+                {images.map((imgItem, idx) => {
                   const isCurrent = idx === activeImageIdx;
                   return (
                     <button
                       key={`thumb-${idx}`}
                       type="button"
                       onClick={() => selectSlide(idx)}
-                      aria-label={`Ver foto ${idx + 1}`}
+                      aria-label={imgItem.label || `Ver foto ${idx + 1}`}
                       className={`w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
                         isCurrent
                           ? 'border-[#F96316] scale-[1.02]'
                           : 'border-transparent opacity-70 hover:opacity-100'
                       }`}
                     >
-                      <img
-                        src={imgSrc}
-                        alt={`Miniatura ${idx + 1}`}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
+                      <ProductVisual product={product} imageIndex={idx} />
                     </button>
                   );
                 })}
               </div>
             )}
 
-            {/* Title, Price & Description */}
+            {/* Availability, Title, Price & Description */}
             <div className="mt-4">
+              <div className="mb-1.5">
+                <span
+                  className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap ${
+                    isPreorder
+                      ? 'bg-[#FEF3C7] text-[#B45309]'
+                      : 'bg-[#DCFCE7] text-[#16A34A]'
+                  }`}
+                >
+                  {product.availabilityType}
+                </span>
+              </div>
+
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="text-[19px] font-bold text-[#1A1A1A] leading-tight">
                   {product.name}
@@ -265,6 +282,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <p className="mt-2 text-[13.5px] text-[#71717A] leading-relaxed">
                 {product.description}
               </p>
+
+              {isPreorder && (
+                <div className="mt-2.5 rounded-xl bg-[#FEF3C7]/70 border border-[#F59E0B]/30 px-3 py-2 text-[12px] text-[#92400E]">
+                  Producto elaborado bajo pedido. En el último paso podrás elegir tu fecha y hora
+                  deseada (requiere 50% de adelanto por Yape/Plin).
+                </div>
+              )}
             </div>
 
             {/* Compact Variant Groups */}
@@ -327,9 +351,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                                 {opt.label}
                               </span>
                             </div>
-                            {opt.priceDelta > 0 && (
+                            {opt.priceDelta !== 0 && (
                               <span className="text-[13px] font-semibold text-[#1A1A1A] tabular-nums whitespace-nowrap shrink-0">
-                                +{formatSoles(opt.priceDelta)}
+                                {opt.priceDelta > 0
+                                  ? `+${formatSoles(opt.priceDelta)}`
+                                  : `-${formatSoles(Math.abs(opt.priceDelta))}`}
                               </span>
                             )}
                           </button>
@@ -338,6 +364,40 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {/* Quick Gift Wrap Checkbox (Cosméticos & Perfumería) */}
+            {product.supportsGiftWrap && (
+              <div className="mt-4 border-t border-[#E4E4E7] pt-3.5">
+                <button
+                  type="button"
+                  onClick={() => setGiftWrap((prev) => !prev)}
+                  className={`w-full flex items-center justify-between rounded-xl border py-2.5 px-3.5 text-left transition-colors ${
+                    giftWrap
+                      ? 'border-[#F96316] bg-[#FFF3EB]/60'
+                      : 'border-[#E4E4E7] bg-[#F7F8FA] hover:bg-[#F1F2F4]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 pr-2">
+                    <span
+                      className={`w-4 h-4 rounded-sm flex items-center justify-center border shrink-0 ${
+                        giftWrap
+                          ? 'bg-[#F96316] border-[#F96316] text-white'
+                          : 'border-[#D4D4D8] bg-white'
+                      }`}
+                    >
+                      {giftWrap && <Check className="w-3 h-3 stroke-[3]" />}
+                    </span>
+                    <Gift className="w-4 h-4 text-[#F96316] shrink-0" />
+                    <span className="text-sm font-medium text-[#1A1A1A]">
+                      Incluir bolsa y envoltura para regalo
+                    </span>
+                  </div>
+                  <span className="text-[13px] font-semibold text-[#1A1A1A] tabular-nums whitespace-nowrap shrink-0">
+                    +S/ 3.00
+                  </span>
+                </button>
               </div>
             )}
 
@@ -360,7 +420,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             </div>
           </div>
 
-          {/* Sticky Bottom Add Bar (Single-line CTA guaranteed) */}
+          {/* Sticky Bottom Add Bar */}
           <div className="border-t border-[#E4E4E7] bg-white px-4 py-3 flex items-center gap-2.5 shrink-0">
             <div className="flex items-center rounded-full border border-[#E4E4E7] bg-[#F7F8FA] px-1 h-12 shrink-0">
               <button
@@ -420,14 +480,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[430px] flex items-center justify-center"
+            className="relative w-full max-w-[430px] h-[65vh] flex items-center justify-center overflow-hidden rounded-2xl bg-black"
           >
-            <img
-              src={images[activeImageIdx]}
-              alt={`${product.name} ampliada`}
-              referrerPolicy="no-referrer"
-              className="w-full max-h-[75vh] object-contain rounded-2xl"
-            />
+            <ProductVisual product={product} imageIndex={activeImageIdx} className="!object-contain" />
 
             {images.length > 1 && (
               <>

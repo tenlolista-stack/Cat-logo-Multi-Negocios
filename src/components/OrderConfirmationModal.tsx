@@ -100,10 +100,29 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
               </span>
             </div>
 
+            {order.isGift && order.recipientName && (
+              <div className="flex items-start justify-between gap-3">
+                <span className="text-[#71717A] shrink-0">Recibe (Regalo)</span>
+                <span className="font-semibold text-[#1A1A1A] text-right">
+                  {order.recipientName}
+                  {order.recipientPhone ? ` · +51 ${order.recipientPhone}` : ''}
+                </span>
+              </div>
+            )}
+
             <div className="flex items-start justify-between gap-3">
               <span className="text-[#71717A] shrink-0">Entrega / Sector</span>
               <span className="font-semibold text-[#1A1A1A] text-right">{deliveryLabel}</span>
             </div>
+
+            {order.scheduledDateTime && (
+              <div className="flex items-start justify-between gap-3">
+                <span className="text-[#71717A] shrink-0">Fecha programada</span>
+                <span className="font-semibold text-[#B45309] text-right">
+                  {order.scheduledDateTime}
+                </span>
+              </div>
+            )}
 
             <div className="flex items-start justify-between gap-3">
               <span className="text-[#71717A] shrink-0">Medio de pago</span>
@@ -119,6 +138,7 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
                 <div key={item.cartKey} className="flex items-center justify-between gap-2">
                   <span className="text-[#1A1A1A] truncate">
                     {item.quantity}x {item.product.name}
+                    {item.giftWrap ? ' (+ Bolsa regalo)' : ''}
                   </span>
                   <span className="font-semibold text-[#1A1A1A] tabular-nums shrink-0 whitespace-nowrap">
                     {formatSoles(item.unitPrice * item.quantity)}

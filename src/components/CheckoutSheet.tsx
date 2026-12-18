@@ -3,8 +3,11 @@ import {
   AlertCircle,
   ArrowLeft,
   Bike,
+  Building2,
+  CalendarClock,
   Clock,
   CreditCard,
+  Gift,
   MapPin,
   MessageCircle,
   Receipt,
@@ -33,6 +36,19 @@ interface CheckoutSheetProps {
   onOrderCreated: (order: OrderRecord) => void;
 }
 
+const formatScheduledLabel = (rawValue: string): string => {
+  if (!rawValue) return '';
+  const parsed = new Date(rawValue);
+  if (Number.isNaN(parsed.getTime())) return rawValue;
+  return new Intl.DateTimeFormat('es-PE', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(parsed);
+};
+
 export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
   isOpen,
   onBack,
@@ -44,6 +60,10 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
 }) => {
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
+  const [isGift, setIsGift] = useState(false);
+  const [recipientName, setRecipientName] = useState('');
+  const [recipientPhone, setRecipientPhone] = useState('');
+  const [scheduledDateTime, setScheduledDateTime] = useState('');
   const [deliveryMode, setDeliveryMode] = useState<DeliveryMode>('delivery');
   const [selectedZoneId, setSelectedZoneId] = useState<string>(JAEN_DELIVERY_ZONES[0].id);
   const [address, setAddress] = useState('');
@@ -76,12 +96,21 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
     [selectedZoneId]
   );
 
+  const hasPreorderItem = useMemo(
+    () => cartItems.some((item) => item.product.availabilityType === 'Bajo Pedido (24h-48h)'),
+    [cartItems]
+  );
+
   if (!isOpen) return null;
 
   const isAgencyZone = Boolean(selectedZone.isAgency);
   const subtotal = cartItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const deliveryFee = deliveryMode === 'pickup' ? 0 : selectedZone.fee;
   const total = subtotal + deliveryFee;
+
+  const minDateTimeLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 16);
 
   const validate = (): boolean => {
     const nextErrors: Record<string, string> = {};
@@ -93,6 +122,20 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
     const cleanPhone = customerPhone.replace(/\D/g, '');
     if (!/^9\d{8}$/.test(cleanPhone)) {
       nextErrors.customerPhone = 'Ingresa un celular válido de 9 dígitos (empieza en 9).';
+    }
+
+    if (isGift) {
+      if (!recipientName.trim() || recipientName.trim().length < 3) {
+        nextErrors.recipientName = 'Ingresa el nombre de quien recibe.';
+      }
+      const cleanRecPhone = recipientPhone.replace(/\D/g, '');
+      if (!/^9\d{8}$/.test(cleanRecPhone)) {
+        nextErrors.recipientPhone = 'Ingresa el celular de 9 dígitos de quien recibe.';
+      }
+    }
+
+    if (hasPreorderItem && !scheduledDateTime.trim()) {
+      nextErrors.scheduledDateTime = 'Selecciona la fecha y hora deseada de entrega.';
     }
 
     if (deliveryMode === 'delivery') {
@@ -125,6 +168,7 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
     if (!validate()) return;
 
     const cleanPhone = customerPhone.replace(/\D/g, '');
+    const cleanRecPhone = recipientPhone.replace(/\D/g, '');
 
     try {
       localStorage.setItem(
@@ -150,6 +194,10 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
       whatsappPhone: business.whatsappPhone,
       customerName: customerName.trim(),
       customerPhone: cleanPhone,
+      isGift,
+      recipientName: isGift ? recipientName.trim() : undefined,
+      recipientPhone: isGift ? cleanRecPhone : undefined,
+      scheduledDateTime: hasPreorderItem ? formatScheduledLabel(scheduledDateTime) : undefined,
       deliveryMode,
       deliveryZone: deliveryMode === 'delivery' ? selectedZone : undefined,
       address: deliveryMode === 'delivery' ? address.trim() : undefined,
@@ -190,6 +238,8 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
     onOrderCreated(completeOrder);
   };
 
+  const pickupText = business.pickupLabel || 'Recojo en tienda física';
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs"
@@ -224,6 +274,55 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-4 py-4 space-y-6">
+          {/* Preorder Mandatory Date & 50% Advance Notice */}
+          {hasPreorderItem && (
+            <section className="rounded-2xl bg-[#FEF3C7]/70 border border-[#F59E0B]/40 p-3.5 space-y-3">
+              <div className="flex items-start gap-2.5">
+                <CalendarClock className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="text-[13.5px] font-bold text-[#92400E]">
+                    Pedido programado (24h - 48h)
+                  </h3>
+                  <p className="text-[12px] text-[#78350F] mt-0.5 leading-relaxed">
+                    Este producto requiere coordinación previa y adelanto del 50% por Yape/Plin.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="checkout-scheduled-dt"
+                  className="block text-[12.5px] font-semibold text-[#1A1A1A] mb-1"
+                >
+                  Fecha y hora deseada de entrega *
+                </label>
+                <input
+                  id="checkout-scheduled-dt"
+                  type="datetime-local"
+                  min={minDateTimeLocal}
+                  value={scheduledDateTime}
+                  onChange={(e) => {
+                    setScheduledDateTime(e.target.value);
+                    if (errors.scheduledDateTime) {
+                      setErrors((prev) => ({...prev, scheduledDateTime: ''}));
+                    }
+                  }}
+                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#1A1A1A] focus:outline-none ${
+                    errors.scheduledDateTime
+                      ? 'border-[#DC2626] bg-[#FEF2F2]'
+                      : 'border-[#D97706]/40 bg-white focus:border-[#F96316]'
+                  }`}
+                />
+                {errors.scheduledDateTime && (
+                  <p className="mt-1 flex items-center gap-1 text-[12px] text-[#DC2626]">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    {errors.scheduledDateTime}
+                  </p>
+                )}
+              </div>
+            </section>
+          )}
+
           {/* 1. Tus datos sin cuenta */}
           <section className="space-y-3">
             <div>
@@ -303,6 +402,120 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
                 </p>
               )}
             </div>
+
+            {/* Optional Gift / Another Recipient Toggle */}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !isGift;
+                  setIsGift(next);
+                  if (!next) {
+                    setErrors((prev) => ({
+                      ...prev,
+                      recipientName: '',
+                      recipientPhone: '',
+                    }));
+                  }
+                }}
+                className={`w-full rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-2 text-left transition-all ${
+                  isGift
+                    ? 'border-[#F96316] bg-[#FFF3EB]'
+                    : 'border-[#E4E4E7] bg-[#F7F8FA] hover:bg-[#F4F4F5]'
+                }`}
+              >
+                <span className="flex items-center gap-2 text-[13px] font-semibold text-[#1A1A1A]">
+                  <Gift className={`w-4 h-4 shrink-0 ${isGift ? 'text-[#F96316]' : 'text-[#71717A]'}`} />
+                  <span>¿Es un regalo o recibe otra persona?</span>
+                </span>
+                <span
+                  className={`w-10 h-6 rounded-full p-0.5 transition-colors flex items-center shrink-0 ${
+                    isGift ? 'bg-[#F96316] justify-end' : 'bg-[#D4D4D8] justify-start'
+                  }`}
+                >
+                  <span className="w-5 h-5 rounded-full bg-white shadow-xs" />
+                </span>
+              </button>
+
+              {isGift && (
+                <div className="mt-2.5 rounded-2xl bg-[#F7F8FA] border border-[#E4E4E7] p-3.5 space-y-3">
+                  <div>
+                    <label
+                      htmlFor="recipient-name"
+                      className="block text-[12.5px] font-semibold text-[#1A1A1A] mb-1"
+                    >
+                      Nombre de quien recibe *
+                    </label>
+                    <input
+                      id="recipient-name"
+                      type="text"
+                      value={recipientName}
+                      onChange={(e) => {
+                        setRecipientName(e.target.value);
+                        if (errors.recipientName) {
+                          setErrors((prev) => ({...prev, recipientName: ''}));
+                        }
+                      }}
+                      placeholder="Nombre completo de quien recibe"
+                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder:text-[#9CA3AF] focus:outline-none ${
+                        errors.recipientName
+                          ? 'border-[#DC2626] bg-[#FEF2F2]'
+                          : 'border-[#E4E4E7] bg-white focus:border-[#F96316]'
+                      }`}
+                    />
+                    {errors.recipientName && (
+                      <p className="mt-1 flex items-center gap-1 text-[12px] text-[#DC2626]">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        {errors.recipientName}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="recipient-phone"
+                      className="block text-[12.5px] font-semibold text-[#1A1A1A] mb-1"
+                    >
+                      Celular de quien recibe *
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-white px-3 py-2.5 text-sm font-semibold text-[#1A1A1A] shrink-0 whitespace-nowrap">
+                        <span role="img" aria-label="Perú">
+                          🇵🇪
+                        </span>
+                        <span>+51</span>
+                      </div>
+                      <input
+                        id="recipient-phone"
+                        type="tel"
+                        inputMode="numeric"
+                        maxLength={9}
+                        value={recipientPhone}
+                        onChange={(e) => {
+                          const digits = e.target.value.replace(/\D/g, '').slice(0, 9);
+                          setRecipientPhone(digits);
+                          if (errors.recipientPhone) {
+                            setErrors((prev) => ({...prev, recipientPhone: ''}));
+                          }
+                        }}
+                        placeholder="976 000 000"
+                        className={`flex-1 rounded-xl border px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder:text-[#9CA3AF] tabular-nums focus:outline-none ${
+                          errors.recipientPhone
+                            ? 'border-[#DC2626] bg-[#FEF2F2]'
+                            : 'border-[#E4E4E7] bg-white focus:border-[#F96316]'
+                        }`}
+                      />
+                    </div>
+                    {errors.recipientPhone && (
+                      <p className="mt-1 flex items-center gap-1 text-[12px] text-[#DC2626]">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        {errors.recipientPhone}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
           </section>
 
           {/* 2. Modalidad de Entrega */}
@@ -332,7 +545,7 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
                 }`}
               >
                 <Bike className="w-4 h-4 shrink-0" />
-                <span>A domicilio</span>
+                <span>{business.b2bHighlight ? 'Motofurgón / Envío' : 'A domicilio'}</span>
               </button>
             </div>
 
@@ -350,7 +563,7 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
                 <div className="flex items-center gap-2.5 text-[#52525B]">
                   <Clock className="w-4 h-4 text-[#71717A] shrink-0" />
                   <span>
-                    Recojo en tienda física (<strong className="text-[#16A34A]">Gratis - S/ 0.00</strong>)
+                    {pickupText} (<strong className="text-[#16A34A]">Gratis - S/ 0.00</strong>)
                   </span>
                 </div>
               </div>
@@ -562,9 +775,16 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
               )}
             </div>
 
-            {/* Comprobante Toggle (Compact single-line labels) */}
-            <div className="pt-1">
-              <div className="flex items-center justify-between gap-2 mb-2">
+            {/* Comprobante Toggle */}
+            <div className="pt-1 space-y-2">
+              {business.b2bHighlight && (
+                <div className="rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] px-3 py-2 flex items-center gap-2 text-[12px] text-[#3730A3] font-medium">
+                  <Building2 className="w-4 h-4 shrink-0" />
+                  <span>Atención empresas y agricultores: emitimos Factura electrónica con RUC.</span>
+                </div>
+              )}
+
+              <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1A1A1A] whitespace-nowrap">
                   <Receipt className="w-4 h-4 text-[#71717A] shrink-0" />
                   <span>Comprobante de pago</span>
@@ -639,7 +859,7 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
             </div>
             <div className="flex items-center justify-between text-[#52525B]">
               <span>
-                {deliveryMode === 'pickup' ? 'Recojo en tienda' : 'Costo de delivery / envío'}
+                {deliveryMode === 'pickup' ? pickupText : 'Costo de delivery / envío'}
               </span>
               <span className="font-semibold text-[#1A1A1A] tabular-nums whitespace-nowrap">
                 {formatSoles(deliveryFee)}

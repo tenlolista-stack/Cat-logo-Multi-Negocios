@@ -4,11 +4,13 @@ import {
   Check,
   ChevronDown,
   Clock,
+  Info,
   Minus,
   Package,
   Plus,
   Search,
   Store,
+  Truck,
   X,
 } from 'lucide-react';
 import {BUSINESS_CONFIG} from '../data/businesses';
@@ -80,7 +82,6 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     return [...featuredProducts, ...featuredProducts, ...featuredProducts];
   }, [featuredProducts]);
 
-  // Reset carousel scroll when business changes
   useEffect(() => {
     carouselPosRef.current = 0;
     if (carouselRef.current) {
@@ -88,12 +89,11 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     }
   }, [business.id]);
 
-  // Smooth infinite auto-advance for featured horizontal carousel
   useEffect(() => {
     if (featuredProducts.length === 0 || searchQuery.trim()) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const cardStep = 272; // 260px card + 12px gap
+    const cardStep = 272;
     const loopWidth = featuredProducts.length * cardStep;
     let rafId = 0;
 
@@ -104,7 +104,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           carouselPosRef.current -= loopWidth;
         }
         carouselRef.current.scrollLeft = carouselPosRef.current;
-        const idx = Math.floor((carouselPosRef.current + cardStep * 0.4) / cardStep) % featuredProducts.length;
+        const idx =
+          Math.floor((carouselPosRef.current + cardStep * 0.4) / cardStep) %
+          featuredProducts.length;
         setActiveCarouselIdx(idx);
       }
       rafId = window.requestAnimationFrame(tick);
@@ -145,7 +147,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   };
 
   const hasRequiredVariants = (product: Product): boolean => {
-    return Boolean(product.variantGroups && product.variantGroups.some((g) => g.required));
+    return Boolean(
+      (product.variantGroups && product.variantGroups.some((g) => g.required)) ||
+        product.supportsGiftWrap
+    );
   };
 
   const handleCardPlusClick = (e: React.MouseEvent, product: Product) => {
@@ -173,7 +178,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     if (isCarouselPaused) {
       carouselPosRef.current = scrollLeft >= loopWidth ? scrollLeft % loopWidth : scrollLeft;
     }
-    const idx = Math.floor(((scrollLeft % loopWidth) + cardStep * 0.4) / cardStep) % featuredProducts.length;
+    const idx =
+      Math.floor(((scrollLeft % loopWidth) + cardStep * 0.4) / cardStep) %
+      featuredProducts.length;
     setActiveCarouselIdx(Math.min(Math.max(idx, 0), featuredProducts.length - 1));
   };
 
@@ -201,7 +208,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     }, delayMs);
   };
 
-  const renderModalityIcon = (mod: 'Delivery' | 'Recojo' | 'Envío Agencia') => {
+  const renderModalityIcon = (mod: string) => {
     if (mod === 'Delivery') return <Bike className="w-3.5 h-3.5 shrink-0" />;
     if (mod === 'Recojo') return <Store className="w-3.5 h-3.5 shrink-0" />;
     return <Package className="w-3.5 h-3.5 shrink-0" />;
@@ -211,6 +218,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     const discount = getDiscountPercent(product.price, product.originalPrice);
     const qtyInCart = getProductCartQty(product.id);
     const needsModal = hasRequiredVariants(product);
+    const isPreorder = product.availabilityType === 'Bajo Pedido (24h-48h)';
 
     return (
       <article
@@ -265,6 +273,18 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
 
         <div className="p-2.5 flex-1 flex flex-col">
+          <div className="mb-1">
+            <span
+              className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap ${
+                isPreorder
+                  ? 'bg-[#FEF3C7] text-[#B45309]'
+                  : 'bg-[#DCFCE7] text-[#16A34A]'
+              }`}
+            >
+              {product.availabilityType}
+            </span>
+          </div>
+
           <div className="flex items-baseline gap-1.5 flex-wrap">
             <span className="text-[15px] font-bold text-[#1A1A1A] tabular-nums whitespace-nowrap">
               {formatSoles(product.price)}
@@ -275,7 +295,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               </span>
             )}
           </div>
-          <h3 className="mt-0.5 text-[14px] font-semibold text-[#1A1A1A] leading-snug line-clamp-1">
+          <h3 className="mt-0.5 text-[13.5px] font-semibold text-[#1A1A1A] leading-snug line-clamp-1">
             {product.name}
           </h3>
           <p className="mt-0.5 text-[12px] text-[#71717A] leading-relaxed line-clamp-2">
@@ -288,7 +308,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
   return (
     <div className="pb-28">
-      {/* Compact Top Bar with Dropdown Pill Switcher (zero overflow) */}
+      {/* Compact Top Bar with Dropdown Pill Switcher for all 8 Rubros */}
       <div className="bg-[#1A1A1A] px-3.5 py-2 flex items-center justify-between gap-2 relative z-30">
         <span className="text-[12px] font-semibold text-white/90 whitespace-nowrap shrink-0">
           Catálogo Jaén
@@ -310,10 +330,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </button>
 
           {sectorMenuOpen && (
-            <div className="absolute right-0 mt-2 w-[275px] rounded-2xl bg-white border border-[#E4E4E7] shadow-xl py-1.5 z-50">
+            <div className="absolute right-0 mt-2 w-[290px] max-h-[70vh] overflow-y-auto rounded-2xl bg-white border border-[#E4E4E7] shadow-xl py-1.5 z-50">
               <div className="px-3.5 py-1.5 border-b border-[#E4E4E7]/70">
                 <p className="text-[11px] font-semibold text-[#71717A] uppercase tracking-wide">
-                  Cambiar negocio demo en Jaén
+                  8 rubros comerciales en Jaén
                 </p>
               </div>
               {(Object.keys(BUSINESS_CONFIG) as BusinessSector[]).map((sectorKey) => {
@@ -417,6 +437,24 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </div>
         </div>
       </header>
+
+      {/* Sector-Specific Notice Banners (Botica / FerreAgro B2B) */}
+      {business.headerNotice && (
+        <div className="mx-4 mt-3 rounded-2xl bg-[#FFF3EB] border border-[#F96316]/25 px-3.5 py-2.5 flex items-start gap-2.5 text-[12px] text-[#7C2D12] leading-snug">
+          <Info className="w-4 h-4 text-[#F96316] shrink-0 mt-0.5" />
+          <p>{business.headerNotice}</p>
+        </div>
+      )}
+
+      {business.b2bHighlight && (
+        <div className="mx-4 mt-3 rounded-2xl bg-[#F7F8FA] border border-[#E4E4E7] px-3.5 py-2.5 flex items-start gap-2.5 text-[12px] text-[#1A1A1A] leading-snug">
+          <Truck className="w-4 h-4 text-[#F96316] shrink-0 mt-0.5" />
+          <p>
+            <strong>Atención B2B y Campo:</strong> Emitimos <strong>Factura con RUC</strong> ·
+            Recojo en almacén o envío en motofurgón en Jaén.
+          </p>
+        </div>
+      )}
 
       {/* Instant Search Bar */}
       <div className="px-4 pt-3.5 pb-2 bg-white">
@@ -577,10 +615,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           <div className="px-4 pt-3 space-y-6">
             {business.categories.map((cat) => {
               const items =
-                cat === 'Ofertas' || cat === 'Combos Sorpresa' || cat === 'Combos Previas'
-                  ? cat === 'Ofertas'
-                    ? offerProducts
-                    : business.products.filter((p) => p.category === cat)
+                cat === 'Ofertas'
+                  ? offerProducts
                   : business.products.filter((p) => p.category === cat);
 
               if (items.length === 0) return null;
